@@ -1,1 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Oscar Calçados - Comércio eletrônico de calçados, vestuário e acessórios. Qualidade e estilo para o seu dia a dia. Confira nossas ofertas!">
+    <meta name="keywords" content="calçados, sapatos, tênis, vestuário, moda, Oscar Calçados, e-commerce, Extrema MG">
+    <meta name="author" content="Oscar Calçados Comércio Eletrônico LTDA">
+    <!-- Meta tags para Google Ads (conversão e remarketing) -->
+    <meta name="google-site-verification" content="exemplo-google-ads-verification" />
+    <title>Oscar Calçados | Loja Oficial de Calçados e Moda</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f9;
+            color: #1f2937;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .top-bar {
+            background-color: #1e3a5f;
+            color: white;
+            font-size: 0.85rem;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 18px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3a5f;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #4b5563;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2c3e50;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        .btn-cta {
+            background-color: #e67e22;
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: background 0.2s;
+        }
+
+        .btn-cta:hover {
+            background-color: #d35400;
+        }
+
+        /* hero section com fotos */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fc 0%, #e9eef3 100%);
+            padding: 60px 0;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h2 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            color: #1e3a5f;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .hero-images {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .hero-images img {
+            width: 100%;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .hero-images img:hover {
+            transform: scale(1.02);
+        }
+
+        /* produtos destaque */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 50px 0 30px;
+            color: #1f2937;
+        }
+
+        .produtos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card-produto {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: all 0.25s;
+        }
+
+        .card-produto:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        }
+
+        .card-produto img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .info-produto {
+            padding: 18px;
+        }
+
+        .info-produto h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .preco {
+            font-weight: 700;
+            color: #e67e22;
+            font-size: 1.25rem;
+            margin: 12px 0;
+        }
+
+        .btn-produto {
+            background-color: #1e3a5f;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-produto:hover {
+            background-color: #0f2b44;
+        }
+
+        /* sobre e contato */
+        .sobre {
+            background-color: #ffffff;
+            padding: 50px 0;
+            border-radius: 32px;
+            margin: 40px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .info-contato {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .card-contato {
+            background: #f1f5f9;
+            border-radius: 28px;
+            padding: 28px;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .card-contato i {
+            font-size: 2rem;
+            color: #e67e22;
+            margin-bottom: 16px;
+        }
+
+        .mapa {
+            margin: 40px 0;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-grid h4 {
+            color: white;
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+        }
+
+        .footer-grid a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.2s;
+        }
+
+        .footer-grid a:hover {
+            color: #e67e22;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #1e293b;
+            font-size: 0.85rem;
+        }
+
+        /* politica modal ou página interna? faremos seção expansível */
+        .politica-card {
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .btn-voltar-topo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #e67e22;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: background 0.2s;
+            z-index: 99;
+        }
+
+        .btn-voltar-topo:hover {
+            background: #b85f1a;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h2 {
+                font-size: 1.8rem;
+            }
+            .header-flex {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-images {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Topo informativo -->
+    <div class="top-bar">
+        <div class="container">
+            <i class="fas fa-truck"></i> Frete grátis para todo Brasil em compras acima de R$199 | <i class="fas fa-shield-alt"></i> Compra segura
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-flex">
+            <div class="logo">
+                <h1>OSCAR CALÇADOS</h1>
+                <span>Comércio Eletrônico • Moda & Estilo</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#contato">Contato</a>
+                <a href="#politica">Privacidade</a>
+                <a href="#contato" class="btn-cta"><i class="fas fa-store"></i> Loja Virtual</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero com fotos -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h2>Estilo que <span style="color:#e67e22;">conecta</span> com você</h2>
+                    <p>Descubra a nova coleção de calçados, tênis e acessórios. Qualidade, conforto e design exclusivo para todos os momentos. Compre com segurança e receba em casa.</p>
+                    <a href="#produtos" class="btn-cta" style="display: inline-block; background:#1e3a5f; padding: 12px 28px;">Ver Coleção <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-images">
+                    <img src="https://placehold.co/600x400/1e3a5f/white?text=Tenis+Premium" alt="Tênis moderno Oscar Calçados">
+                    <img src="https://placehold.co/600x400/e67e22/white?text=Sapatos+Elegantes" alt="Sapatos sociais">
+                    <img src="https://placehold.co/600x400/2c3e50/white?text=Sandalias+Ver%C3%A3o" alt="Sandálias confortáveis">
+                    <img src="https://placehold.co/600x400/3498db/white?text=Acess%C3%B3rios" alt="Bolsas e acessórios">
+                </div>
+            </div>
+        </section>
+
+        <!-- Destaques / produtos -->
+        <div class="container" id="produtos">
+            <h2 class="section-title">🔥 Produtos em Destaque</h2>
+            <div class="produtos-grid">
+                <div class="card-produto">
+                    <img src="https://placehold.co/400x300/cccccc/1e3a5f?text=Tenis+RUN+Max" alt="Tênis Run Max">
+                    <div class="info-produto">
+                        <h3>Tênis Run Max Air</h3>
+                        <p>Respirável, amortecimento premium</p>
+                        <div class="preco">R$ 279,90</div>
+                        <button class="btn-produto" onclick="alert('Funcionalidade de compra em breve! Site demonstrativo Oscar Calçados.')">Comprar</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://placehold.co/400x300/cccccc/e67e22?text=Sapato+Social+Oxford" alt="Sapato Social">
+                    <div class="info-produto">
+                        <h3>Sapato Social Oxford</h3>
+                        <p>Couro legítimo, acabamento refinado</p>
+                        <div class="preco">R$ 349,90</div>
+                        <button class="btn-produto" onclick="alert('Em breve em nossa loja virtual.')">Comprar</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://placehold.co/400x300/cccccc/27ae60?text=Sand%C3%A1lia+Gladiadora" alt="Sandália Gladiadora">
+                    <div class="info-produto">
+                        <h3>Sandália Gladiadora</h3>
+                        <p>Estilo e conforto para o verão</p>
+                        <div class="preco">R$ 139,90</div>
+                        <button class="btn-produto" onclick="alert('Disponível em breve.')">Comprar</button>
+                    </div>
+                </div>
+                <div class="card-produto">
+                    <img src="https://placehold.co/400x300/cccccc/8e44ad?text=Mochila+Urbana" alt="Mochila Casual">
+                    <div class="info-produto">
+                        <h3>Mochila Urbana</h3>
+                        <p>Acessório versátil, vários compartimentos</p>
+                        <div class="preco">R$ 189,90</div>
+                        <button class="btn-produto" onclick="alert('Adicione ao carrinho em breve.')">Comprar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sobre + dados legais e localização -->
+        <div class="container" id="sobre">
+            <div class="sobre">
+                <h2 class="section-title" style="margin-top:0;">Sobre a Oscar Calçados</h2>
+                <p style="max-width: 800px; margin: 0 auto 20px; text-align: center;">Com mais de 2 anos de experiência no comércio eletrônico, a Oscar Calçados nasceu para revolucionar a forma como você vive a moda. Oferecemos calçados, vestuário e acessórios com qualidade excepcional e atendimento personalizado.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 30px;">
+                    <div style="background:#eef2ff; border-radius: 40px; padding: 10px 20px;"><i class="fas fa-building"></i> CNPJ: 54.650.901/0001-58</div>
+                    <div style="background:#eef2ff; border-radius: 40px; padding: 10px 20px;"><i class="fas fa-chart-line"></i> Capital Social: R$ 100.000,00</div>
+                    <div style="background:#eef2ff; border-radius: 40px; padding: 10px 20px;"><i class="fas fa-calendar-alt"></i> Fundação: 09/04/2024</div>
+                    <div style="background:#eef2ff; border-radius: 40px; padding: 10px 20px;"><i class="fas fa-check-circle"></i> Situação: Ativa</div>
+                </div>
+                <div style="margin-top: 30px; background:#f1f5f9; padding: 20px; border-radius: 28px;">
+                    <h3><i class="fas fa-chart-pie"></i> Atividades (CNAE):</h3>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>47.82-2-01 - Comércio varejista de calçados (Principal)</li>
+                        <li>47.81-4-00 - Comércio varejista de artigos do vestuário e acessórios</li>
+                        <li>74.90-1-04 - Intermediação de serviços e negócios em geral</li>
+                    </ul>
+                    <h3 style="margin-top: 20px;"><i class="fas fa-users"></i> Administradores:</h3>
+                    <p>Gaya Empreendimentos e Participações S/A (Representado por Djalma de Lima) | Nelson Roberto Cazarine</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Localização e contato detalhado -->
+        <div class="container" id="contato">
+            <h2 class="section-title">📍 Localização & Contato</h2>
+            <div class="info-contato">
+                <div class="card-contato">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Matriz / Logística</h3>
+                    <p>Rodovia Fernão Dias, S/N, Km 947, Galpão G-40, Módulo B, Setor Rua A A I, Bloco 5 e 32, Nível 1<br>
+                    Bairro: Dos Pires, Extrema - MG, CEP: 37642-911</p>
+                    <a href="https://maps.google.com/?q=Rodovia+Fernao+Dias+SN+Extrema+MG+37642911" target="_blank" style="color:#e67e22;">Ver no Google Maps <i class="fas fa-external-link-alt"></i></a>
+                </div>
+                <div class="card-contato">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-mail Corporativo</h3>
+                    <p>contato@oscarcalcados.com.br (exemplo protegido)<br>
+                    Para correspondência utilize o endereço acima ou nosso formulário.</p>
+                    <i class="fas fa-phone-alt"></i>
+                    <p>Telefone: (12) 997XX-XXXX (Central de Vendas)<br>
+                    <small>*Telefone disponível no atendimento oficial</small></p>
+                </div>
+                <div class="card-contato">
+                    <i class="fas fa-clock"></i>
+                    <h3>Horário de Atendimento</h3>
+                    <p>Segunda a Sexta: 9h às 18h<br>
+                    Sábado: 9h às 13h<br>
+                    E-commerce 24h aberto para pedidos.</p>
+                </div>
+            </div>
+            <!-- Mapa incorporado com localização Extrema/MG -->
+            <div class="mapa">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3669.462928025157!2d-46.34823768452455!3d-22.853080935668186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce3c4c4b8a6b5f%3A0x2e8e5e6b6e5c2e7b!2sExtrema%2C%20MG%2C%2037642-911!5e0!3m2!1spt-BR!2sbr!4v1680022234567!5m2!1spt-BR!2sbr" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+        <!-- Política de Privacidade completa -->
+        <div class="container" id="politica">
+            <div class="politica-card">
+                <h2><i class="fas fa-lock"></i> Política de Privacidade</h2>
+                <p style="margin-top: 15px;">A Oscar Calçados Comércio Eletrônico LTDA, inscrita no CNPJ 54.650.901/0001-58, está comprometida com a transparência e proteção dos dados pessoais dos nossos clientes, em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).</p>
+                <h3>1. Coleta de informações</h3>
+                <p>Coletamos dados como nome, e-mail, CPF, endereço e telefone para processar pedidos, entregar produtos e melhorar sua experiência. Também armazenamos informações de navegação para personalização de ofertas.</p>
+                <h3>2. Uso dos dados</h3>
+                <p>Utilizamos suas informações para processar transações, enviar atualizações sobre pedidos, comunicar novidades e promoções (com seu consentimento) e melhorar nossos serviços.</p>
+                <h3>3. Compartilhamento</h3>
+                <p>Seus dados pessoais não são vendidos a terceiros. Podemos compartilhar com parceiros logísticos (transporte) e processadores de pagamento, sempre com segurança e sigilo.</p>
+                <h3>4. Segurança</h3>
+                <p>Adotamos medidas técnicas e organizacionais para proteger seus dados contra acessos não autorizados, perdas ou violações.</p>
+                <h3>5. Seus direitos</h3>
+                <p>Você pode solicitar acesso, correção, exclusão ou portabilidade dos seus dados através do e-mail <strong>privacidade@oscarcalcados.com.br</strong>.</p>
+                <h3>6. Cookies</h3>
+                <p>Utilizamos cookies para melhorar a navegação e exibir anúncios relevantes no Google Ads. Você pode gerenciar as preferências de cookies no seu navegador.</p>
+                <p style="margin-top: 20px;"><strong>Última atualização:</strong> Abril/2026. Esta política é parte integrante dos termos de uso do site.</p>
+            </div>
+        </div>
+
+        <!-- Inscrições estaduais e dados fiscais adicionais -->
+        <div class="container" style="background: #fef9e8; border-radius: 28px; padding: 20px; margin-top: 20px;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
+                <div><i class="fas fa-registered"></i> IE MG: 004864479.00-72</div>
+                <div><i class="fas fa-registered"></i> IE PE: 1203144-52</div>
+                <div><i class="fas fa-registered"></i> IE RS: 900/0087568</div>
+                <div><i class="fas fa-registered"></i> IE SP: 813.031.900.113</div>
+                <div><i class="fas fa-balance-scale"></i> Natureza Jurídica: Sociedade Empresária Limitada</div>
+            </div>
+            <p class="mt-3" style="margin-top: 15px;"><i class="fas fa-building"></i> Razão Social: Oscar Calcados Comercio Eletronico LTDA | Nome Fantasia: Oscar Calçados E-commerce</p>
+        </div>
+    </main>
+
+    <!-- Footer completo -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h4>Oscar Calçados</h4>
+                <p>Moda e qualidade que conectam pessoas. Desde 2024 no mercado digital, oferecendo o melhor em calçados e acessórios.</p>
+                <div style="margin-top: 15px;">
+                    <i class="fab fa-instagram" style="margin-right: 12px; font-size: 1.4rem;"></i>
+                    <i class="fab fa-facebook" style="margin-right: 12px; font-size: 1.4rem;"></i>
+                    <i class="fab fa-whatsapp" style="font-size: 1.4rem;"></i>
+                </div>
+            </div>
+            <div>
+                <h4>Links úteis</h4>
+                <a href="#home">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#sobre">Sobre a empresa</a>
+                <a href="#politica">Política de Privacidade</a>
+                <a href="#contato">Fale conosco</a>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <p><i class="fas fa-envelope"></i> sac@oscarcalcados.com.br</p>
+                <p><i class="fas fa-phone"></i> (12) 997XX-XXXX</p>
+                <p><i class="fas fa-map-pin"></i> Extrema - MG, 37642-911</p>
+                <p><i class="fas fa-clock"></i> Atendimento online 9h-18h</p>
+            </div>
+            <div>
+                <h4>Institucional</h4>
+                <p>CNPJ: 54.650.901/0001-58</p>
+                <p>Capital Social: R$100.000,00</p>
+                <p>© 2026 Oscar Calçados - Todos os direitos reservados.</p>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>Oscar Calçados Comércio Eletrônico LTDA - Matriz em Extrema/MG | As imagens e produtos são meramente ilustrativas para campanha Google Ads. Site oficial com funcionalidades de e-commerce em desenvolvimento.</p>
+        </div>
+    </footer>
+
+    <!-- Botão voltar ao topo -->
+    <a href="#" class="btn-voltar-topo" aria-label="Voltar ao topo"><i class="fas fa-chevron-up"></i></a>
+
+    <!-- script simples para scroll suave e alerta de botão -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === "#") return;
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        // Simular pequeno aviso para contato anônimo (proteção de e-mail)
+        console.log("Site Oscar Calçados - pronto para campanhas Google Ads.");
+    </script>
+</body>
+</html>
